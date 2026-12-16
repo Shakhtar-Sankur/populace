@@ -1,0 +1,79 @@
+# Builds Populace Studio for Windows and publishes it as a GitHub release.
+#
+# Started by hand only (Actions → Studio release → Run workflow). It builds the
+# version in studio/package.json on a Windows machine with the same
+# `npm run dist` used locally, then publishes release `studio-v<version>` with
+# both installers and their SHA-256 checksums.
+#
+# The tag prefix matters: the site's download buttons point at
+# releases/latest/download/..., and Studio's own "check for updates" only
+# counts releases whose tag starts with `studio-v`.
+name: Studio release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: npm ci
+
+      # make-installers.mjs stamps the app's name and version onto the .exe with
+      # rcedit, which it takes from electron-builder's winCodeSign archive in the
+      # local cache. A fresh machine has no cache, so put the archive there.
+      - name: Fetch rcedit's archive into the electron-builder cache
+        shell: pwsh
+        run: |
+          $cache = Join-Path $env:LOCALAPPDATA "electron-builder\Cache\winCodeSign"
+          New-Item -ItemType Directory -Force -Path $cache | Out-Null
+          Invoke-WebRequest -UseBasicParsing `
+            -Uri "https://github.com/electron-userland/electron-builder-binaries/releases/download/winCodeSign-2.6.0/winCodeSign-2.6.0.7z" `
+            -OutFile (Join-Path $cache "winCodeSign-2.6.0.7z")
+
+      - name: Build the installers
+        run: npm run dist
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          $files = "dist/PopulaceStudio-Setup-x64.exe", "dist/PopulaceStudio-Portable-x64.exe"
+          foreach ($f in $files) { if (-not (Test-Path $f)) { throw "missing $f" } }
+          $files | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), (Split-Path $_ -Leaf)
+          } | Set-Content -Encoding ascii dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+          Get-ChildItem dist/*.exe | ForEach-Object { "{0}  {1:N0} MB" -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = node -p "require('./package.json').version"
+          $notes = @"
+          Populace Studio $version for Windows 10/11, 64-bit.
+
+          - PopulaceStudio-Setup-x64.exe: installer
+          - PopulaceStudio-Portable-x64.exe: runs without installing
+
+          Not code-signed yet, so Windows SmartScreen will warn: choose More info, then Run anyway.
+          Checksums are in SHA256SUMS.txt (PowerShell: Get-FileHash .\PopulaceStudio-Setup-x64.exe).
+          "@
+          gh release create "studio-v$version" `
+            dist/PopulaceStudio-Setup-x64.exe dist/PopulaceStudio-Portable-x64.exe dist/SHA256SUMS.txt `
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" `
+            --title "Populace Studio $version" --notes $notes --latest
