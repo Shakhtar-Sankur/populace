@@ -251,7 +251,8 @@ footer{background:#000;color:var(--on-black);padding:64px 0 34px}
 <main id="top">
 
   <!-- ── hero ───────────────────────────────────────────────────────── -->
-  <section class="hero" role="img" aria-label="An overhead view of a crowd crossing a busy city intersection.">
+  <section class="hero">
+    <span role="img" aria-label="An overhead view of a crowd crossing a busy city intersection." style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
     <div class="wrap">
       <p class="eyebrow-gz rv"><svg aria-hidden="true"><use href="#gigzen"></use></svg>A Gigzen Labs product</p>
       <h1 class="rv">Your app, used by people who don't exist.</h1>
@@ -282,7 +283,7 @@ footer{background:#000;color:var(--on-black);padding:64px 0 34px}
       <!-- Real output of `populace demo`, trimmed, captured on 13 September 2026. -->
       <div class="term rv" style="margin-top:50px">
         <div class="term-bar"><i></i><i></i><i></i><span>populace demo</span></div>
-<pre>  Bringing 6 people to life across manila, mumbai…
+<pre tabindex="0">  Bringing 6 people to life across manila, mumbai…
 
 <span class="g">   ✓ Jhun Ramirez (Manila, grab)
    ✓ Ramesh Kadam (Mumbai, uber)
@@ -475,7 +476,7 @@ footer{background:#000;color:var(--on-black);padding:64px 0 34px}
             and any the run never reached are listed under <strong>Not exercised</strong>.</p>
         </div>
         <div class="code rv">
-<pre><span class="cm">// adapters/my-app.mjs — everything Populace needs to know about your app</span>
+<pre tabindex="0"><span class="cm">// adapters/my-app.mjs — everything Populace needs to know about your app</span>
 <span class="k">export function</span> createAdapter(target) {
   <span class="k">const</span> api = target.url, key = target.key;
 
@@ -554,7 +555,7 @@ footer{background:#000;color:var(--on-black);padding:64px 0 34px}
            row-level-security bug planted in it on purpose. -->
       <div class="term rv">
         <div class="term-bar"><i></i><i></i><i></i><span>populace-report</span></div>
-<pre><span class="c">  POPULACE REPORT — Demo App</span>
+<pre tabindex="0"><span class="c">  POPULACE REPORT — Demo App</span>
   test · 6 people · 78.6s
   ────────────────────────────────────
 <span class="r">  ✖ Problems found:</span>
@@ -698,7 +699,7 @@ footer{background:#000;color:var(--on-black);padding:64px 0 34px}
         </div>
         <div class="term rv">
           <div class="term-bar"><i></i><i></i><i></i><span>install</span></div>
-<pre><span class="cm"># from npm</span>
+<pre tabindex="0"><span class="cm"># from npm</span>
 npm install -g @gigzen/populace
 
 <span class="cm"># see it work against a fake app, no setup</span>
@@ -755,7 +756,7 @@ populace run --agents 6 --minutes 5</pre>
         <div>
           <h3 class="rv" style="margin-bottom:16px">populace.config.mjs</h3>
           <div class="term rv">
-<pre><span class="k">export default</span> {
+<pre tabindex="0"><span class="k">export default</span> {
   app: <span class="s">"My App"</span>,
   adapter: <span class="s">"./adapters/my-app.mjs"</span>,
 
@@ -778,7 +779,7 @@ populace run --agents 6 --minutes 5</pre>
         <div>
           <h3 class="rv" style="margin-bottom:16px">Use it from CI</h3>
           <div class="term rv">
-<pre><span class="k">import</span> { simulate } <span class="k">from</span> <span class="s">"@gigzen/populace"</span>;
+<pre tabindex="0"><span class="k">import</span> { simulate } <span class="k">from</span> <span class="s">"@gigzen/populace"</span>;
 
 <span class="k">const</span> report = <span class="k">await</span> simulate({
   configPath: <span class="s">"./populace.config.mjs"</span>,
