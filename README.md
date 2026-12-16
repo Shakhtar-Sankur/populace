@@ -10,7 +10,7 @@ populace demo
 
 **Site:** https://shakhtar-sankur.github.io/populace/ &nbsp;·&nbsp;
 **Test report:** [the full engineering record](https://shakhtar-sankur.github.io/gigzen/test-report.html)
-&nbsp;·&nbsp; A [Gigzen](https://shakhtar-sankur.github.io/gigzen/) product
+&nbsp;·&nbsp; A [Gigzen Labs](https://shakhtar-sankur.github.io/gigzen/) product
 
 Some bugs only exist when two people are using your app at the same time.
 Presence, live sync, read receipts, notification fan-out, "does deleting this
