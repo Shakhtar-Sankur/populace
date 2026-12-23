@@ -35,7 +35,7 @@ That is a later run. The first one is the interesting one.
 
 On **9 August 2026** we pointed Populace at **Buzz** — a gig-worker platform
 on Android with a live Postgres backend, 17 tables and 48 row-level-security
-policies. It has since been renamed [**Waggle**](https://shakhtar-sankur.github.io/gigzen/waggle.html).
+policies. It has since been renamed [**Waggle**](https://shakhtar-sankur.github.io/gigzen-mobility/).
 It had not launched yet, but it was signed, and it had been through a full manual
 test of every screen by the person who wrote it, and it had passed.
 
