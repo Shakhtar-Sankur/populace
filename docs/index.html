@@ -80,7 +80,9 @@ section{padding-block:clamp(80px,10vw,130px);position:relative}
 
 /* ── nav ─────────────────────────────────────────────────────────────── */
 header{position:absolute;top:40px;left:0;right:0;z-index:40}
-header.solid{position:fixed;background:#0E1116;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+header.solid{position:fixed;top:0;background:#0E1116;box-shadow:0 1px 0 rgba(255,255,255,.08);transition:transform .3s ease}
+header.solid.away{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){header.solid{transition:none}}
 .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
 .brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:700 23px/1 var(--display);letter-spacing:-.02em}
 .brand svg{width:26px;height:26px;color:#fff}
@@ -890,10 +892,17 @@ populace run --agents 6 --minutes 5</pre>
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   matchMedia("(min-width: 981px)").addEventListener("change", function (m) { if (m.matches) close(); });
 
-  /* The bar sits over the photograph, then turns solid black once it has
-     scrolled away, so the links stay readable over white sections. */
-  var bar = document.getElementById("bar"), hero = document.querySelector(".hero");
-  function paint() { bar.classList.toggle("solid", scrollY > hero.offsetHeight - 80); }
+  /* The bar sits over the photograph, then turns solid black at the top of
+     the screen once it has scrolled away. It slides out of the way while the
+     reader scrolls down and comes back as soon as they scroll up. */
+  var bar = document.getElementById("bar"), hero = document.querySelector(".hero"), lastY = scrollY;
+  function paint() {
+    var y = scrollY, solid = y > hero.offsetHeight - 80;
+    bar.classList.toggle("solid", solid);
+    if (!solid || links.classList.contains("open")) bar.classList.remove("away");
+    else if (Math.abs(y - lastY) > 6) bar.classList.toggle("away", y > lastY);
+    if (Math.abs(y - lastY) > 6 || !solid) lastY = y;
+  }
   addEventListener("scroll", paint, { passive: true }); paint();
 
   var rv = [].slice.call(document.querySelectorAll(".rv"));
